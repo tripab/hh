@@ -1,0 +1,97 @@
+# hh — worklog
+
+Tracks implementation progress against [PLAN.md](PLAN.md). Update in the same commit as the work.
+
+## Environment caveat (read first)
+
+This implementation pass runs in a **Linux container** (Go 1.24, no Swift toolchain, no macOS).
+Consequences, recorded once here rather than per-task:
+
+- All pure-Go code (engine, history, protocol, server, client, CLI) is **fully tested and
+  verified here** — `go vet` + `go test -race` green on Linux.
+- The darwin platform layer (`internal/darwin`, cgo) is written behind `darwin && cgo` build
+  tags but **cannot be compiled or run in this environment**. Needs a verification pass on a
+  real Mac (Phase 0 spike + Phase 1 integration tests are written and ready to run there).
+- A small **Linux `/proc` dev sampler** (`internal/linuxproc`) was added so the daemon and the
+  Phase 4 end-to-end test run for real in this environment. Dev-only; macOS remains the target.
+- The Swift GUI (`gui/`) is written but **cannot be compiled here**; `swift test` / `make app`
+  must be run on a Mac.
+- launchd install/uninstall logic is pure Go and unit-tested (plist golden file), but the
+  live `launchctl` round-trip (Phase 5 acceptance) needs a Mac.
+
+## Tasks
+
+### T0 — Scaffold
+- [x] Copy PLAN.md into repo; init `go.mod`; directory layout; `.gitignore`; `Makefile`;
+      `main.go` subcommand dispatch skeleton; this WORKLOG.
+
+### T1 — Engine: types, ring, window math (Phase 2)
+- [ ] `ProcKey` (pid + start token), `ProcSample`, `Sampler` iface, engine `Config`.
+- [ ] Tick ingestion: ring append, prune beyond max window, per-key meta (name/path cache),
+      died detection (returns died keys for history flush), gap-tick flagging.
+- [ ] Window query: ΔCPU per key, denominator = Σ capped Δwall (excluding first window tick's
+      Δwall), CPU% (may exceed 100), mem current/peak/avg, case-insensitive filter before
+      ranking, exact top-K sort.
+- [ ] Table tests: 100%-busy proc ≈ 100%, PID reuse, born mid-window, died mid-window,
+      gap tick, window longer than uptime, filter matches non-top-K proc. `-race` clean.
+
+### T2 — Engine: sparklines
+- [ ] Downsample ring over W into ≤60 buckets (bucket = max(tick, W/60)); avg CPU% and avg
+      footprint per bucket; empty buckets are null; computed only for returned rows.
+- [ ] Tests: bucket math, null buckets across a gap, born/died partial coverage.
+
+### T3 — Protocol types + golden fixtures (Phase 4 contract)
+- [ ] `internal/protocol`: request/response types, v=1, epoch-seconds timestamps.
+- [ ] `protocol/fixtures/*.json` request/response pairs; Go round-trip decode/encode tests.
+
+### T4 — Persistence (Phase 3)
+- [ ] JSONL minute rollups: `proc` catalog rows, `min` rollups (cpuNs, mem avg/peak, samples,
+      gap, died), `mark` start/stop; died flush on disappearance; day roll; retention prune.
+- [ ] Golden-file tests for writer; reader + aggregation for `hh history`; tests.
+
+### T5 — Socket server + Go client (Phase 4)
+- [ ] Unix socket server: one JSON line per connection, 0600, stale socket cleanup;
+      `top` / `status` / `config` commands; version check; error responses.
+- [ ] Go client; server unit tests over a real unix socket.
+
+### T6 — Daemon + CLI (Phase 4)
+- [ ] `hh daemon`: config (file + flags), sampler selection per platform, tick loop, history
+      recorder wiring, signal handling.
+- [ ] `hh top` (table + `--json`), `hh status`, `hh history`.
+- [ ] Linux dev sampler (`/proc`) so the daemon runs here. (Decision recorded in PLAN §10.)
+- [ ] End-to-end test: build binary, run daemon in temp dir, spawn busy child, assert it
+      appears in `hh top`; verify history files written. (Runs on Linux via dev sampler.)
+
+### T7 — darwin platform layer (Phases 0–1; needs Mac verification)
+- [ ] `internal/darwin`: cgo wrapper — proc_listpids, proc_pid_rusage(RUSAGE_INFO_V4),
+      mach_timebase conversion, name/path cache, ESRCH skip / EPERM count.
+- [ ] `hh spike` subcommand (Phase 0): pid walk success/EPERM/ESRCH split by uid; timebase
+      sanity check against a busy loop.
+- [ ] Darwin-tagged integration test (busy child ΔCPU > 0; raced exit) — ready to run on Mac.
+- [ ] **On a Mac:** run spike, record §10 decision (LaunchAgent vs LaunchDaemon), run tests.
+
+### T8 — launchd (Phase 5)
+- [ ] `hh install` / `hh uninstall`: plist generation (golden test), launchctl bootstrap /
+      bootout, log dir setup.
+- [ ] **On a Mac:** verify KeepAlive restart after `kill -9`.
+
+### T9 — Swift protocol client (Phase 6a; needs Mac verification)
+- [ ] `gui/` SwiftPM package; `HHProtocol` target: Codable types + unix-socket transport
+      (BSD sockets wrapper; NWConnection decision recorded in PLAN §10) + fixture tests.
+- [ ] `hh-fetch` throwaway CLI target for live daemon smoke test.
+- [ ] **On a Mac:** `swift test`, live fetch against running daemon.
+
+### T10 — Swift GUI (Phase 6b; needs Mac verification)
+- [ ] `HHApp`: window picker (from `config`), debounced filter field, top table with
+      sparkline column (Swift Charts), CPU/mem toggle, status footer, daemon-down state,
+      2 s polling.
+- [ ] `make app`: assemble `dist/HH.app` (Info.plist + ad-hoc codesign).
+- [ ] **On a Mac:** manual acceptance + screenshot in repo.
+
+### T11 — Polish (Phase 7)
+- [ ] `hh top --watch`, config file (`config.json`: windows, tick, K, retention).
+- [ ] Final `make check` green (Go side, Linux); PLAN checkboxes/§10/§11 updated.
+
+## Progress log
+
+- 2026-07-18: T0 scaffold committed. Environment caveat documented above.

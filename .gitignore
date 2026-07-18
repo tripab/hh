@@ -1,0 +1,5 @@
+/hh
+/dist/
+/gui/.build/
+*.jsonl
+.DS_Store
