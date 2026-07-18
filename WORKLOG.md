@@ -26,19 +26,19 @@ Consequences, recorded once here rather than per-task:
       `main.go` subcommand dispatch skeleton; this WORKLOG.
 
 ### T1 — Engine: types, ring, window math (Phase 2)
-- [ ] `ProcKey` (pid + start token), `ProcSample`, `Sampler` iface, engine `Config`.
-- [ ] Tick ingestion: ring append, prune beyond max window, per-key meta (name/path cache),
+- [x] `ProcKey` (pid + start token), `ProcSample`, `Sampler` iface, engine `Config`.
+- [x] Tick ingestion: ring append, prune beyond max window, per-key meta (name/path cache),
       died detection (returns died keys for history flush), gap-tick flagging.
-- [ ] Window query: ΔCPU per key, denominator = Σ capped Δwall (excluding first window tick's
+- [x] Window query: ΔCPU per key, denominator = Σ capped Δwall (excluding first window tick's
       Δwall), CPU% (may exceed 100), mem current/peak/avg, case-insensitive filter before
       ranking, exact top-K sort.
-- [ ] Table tests: 100%-busy proc ≈ 100%, PID reuse, born mid-window, died mid-window,
+- [x] Table tests: 100%-busy proc ≈ 100%, PID reuse, born mid-window, died mid-window,
       gap tick, window longer than uptime, filter matches non-top-K proc. `-race` clean.
 
 ### T2 — Engine: sparklines
-- [ ] Downsample ring over W into ≤60 buckets (bucket = max(tick, W/60)); avg CPU% and avg
+- [x] Downsample ring over W into ≤60 buckets (bucket = max(tick, W/60)); avg CPU% and avg
       footprint per bucket; empty buckets are null; computed only for returned rows.
-- [ ] Tests: bucket math, null buckets across a gap, born/died partial coverage.
+- [x] Tests: bucket math, null buckets across a gap, born/died partial coverage.
 
 ### T3 — Protocol types + golden fixtures (Phase 4 contract)
 - [ ] `internal/protocol`: request/response types, v=1, epoch-seconds timestamps.
@@ -95,3 +95,6 @@ Consequences, recorded once here rather than per-task:
 ## Progress log
 
 - 2026-07-18: T0 scaffold committed. Environment caveat documented above.
+- 2026-07-18: T1+T2 engine landed — ring, window math, filter/top-K, gap policy, died
+  detection, sparkline downsampling; 18 table tests, `-race` clean. Review nit fixed:
+  deterministic tiebreak in mem sort.
