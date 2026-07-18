@@ -185,6 +185,9 @@ Each phase lands only with `make check` green and this file updated.
 - 2026-07: Kernel CPU (`kernel_task`) out of scope.
 - 2026-07: Protocol timestamps (`generatedAt`, `t0`) are unix epoch seconds as float64, not
   ISO-8601 strings — decodes trivially and identically in Go and Swift Codable.
+- 2026-07: Added `internal/linuxproc`, a /proc-based dev-only Sampler (linux build tag), so
+  the daemon and the Phase 4 end-to-end test run in non-macOS development environments.
+  Approximations (RSS not footprint, USER_HZ=100) are acceptable there; macOS is the target.
 
 ## 11. Open questions (close in Phases 0–6a)
 

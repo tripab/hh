@@ -55,11 +55,11 @@ Consequences, recorded once here rather than per-task:
 - [x] Go client; server unit tests over a real unix socket.
 
 ### T6 — Daemon + CLI (Phase 4)
-- [ ] `hh daemon`: config (file + flags), sampler selection per platform, tick loop, history
+- [x] `hh daemon`: config (file + flags), sampler selection per platform, tick loop, history
       recorder wiring, signal handling.
-- [ ] `hh top` (table + `--json`), `hh status`, `hh history`.
-- [ ] Linux dev sampler (`/proc`) so the daemon runs here. (Decision recorded in PLAN §10.)
-- [ ] End-to-end test: build binary, run daemon in temp dir, spawn busy child, assert it
+- [x] `hh top` (table + `--json`), `hh status`, `hh history`.
+- [x] Linux dev sampler (`/proc`) so the daemon runs here. (Decision recorded in PLAN §10.)
+- [x] End-to-end test: build binary, run daemon in temp dir, spawn busy child, assert it
       appears in `hh top`; verify history files written. (Runs on Linux via dev sampler.)
 
 ### T7 — darwin platform layer (Phases 0–1; needs Mac verification)
@@ -106,3 +106,8 @@ Consequences, recorded once here rather than per-task:
 - 2026-07-18: T5 socket server + Go client — one JSON line per connection, stale-socket
   cleanup with live-daemon refusal, 0600 mode, top/status/config, typed errors; tests over
   a real unix socket green.
+- 2026-07-18: T6 daemon + CLI landed — config file with defaults/validation, per-platform
+  sampler selection, tick loop with graceful shutdown, top/status/history commands; e2e
+  test green on Linux (busy child >50% CPU with sparkline; history verified after SIGTERM).
+  Review fix: -tick override now reflected in advertised config. Linux /proc dev sampler
+  decision recorded in PLAN §10.
