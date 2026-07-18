@@ -1,0 +1,45 @@
+{
+  "request": {"v": 1, "cmd": "top", "windowS": 60, "by": "cpu", "k": 2},
+  "response": {
+    "v": 1,
+    "generatedAt": 1784548800.5,
+    "windowS": 60,
+    "epermCount": 12,
+    "rows": [
+      {
+        "key": "4242:987654321",
+        "pid": 4242,
+        "name": "Google Chrome Helper (Renderer)",
+        "path": "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/Current/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)",
+        "cpuPct": 187.25,
+        "cpuNs": 108605000000,
+        "memBytes": 734003200,
+        "memPeakBytes": 838860800,
+        "memAvgBytes": 700448768,
+        "spark": {
+          "bucketS": 2,
+          "t0": 1784548740.5,
+          "cpuPct": [null, 180.1, 190.4, 191.25],
+          "memBytes": [null, 734003200.0, 700000000.0, 734003200.0]
+        }
+      },
+      {
+        "key": "512:123",
+        "pid": 512,
+        "name": "WindowServer",
+        "path": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+        "cpuPct": 12.5,
+        "cpuNs": 7250000000,
+        "memBytes": 268435456,
+        "memPeakBytes": 268435456,
+        "memAvgBytes": 268435456,
+        "spark": {
+          "bucketS": 2,
+          "t0": 1784548740.5,
+          "cpuPct": [12.5, 12.5, 12.5, 12.5],
+          "memBytes": [268435456.0, 268435456.0, 268435456.0, 268435456.0]
+        }
+      }
+    ]
+  }
+}

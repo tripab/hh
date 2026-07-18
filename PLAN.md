@@ -183,6 +183,8 @@ Each phase lands only with `make check` green and this file updated.
 - 2026-07: Deps allowlist — Go: stdlib. Swift: Apple frameworks. Anything else requires an
   entry here first.
 - 2026-07: Kernel CPU (`kernel_task`) out of scope.
+- 2026-07: Protocol timestamps (`generatedAt`, `t0`) are unix epoch seconds as float64, not
+  ISO-8601 strings — decodes trivially and identically in Go and Swift Codable.
 
 ## 11. Open questions (close in Phases 0–6a)
 

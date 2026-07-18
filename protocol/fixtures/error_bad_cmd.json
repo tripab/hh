@@ -1,0 +1,7 @@
+{
+  "request": {"v": 1, "cmd": "frobnicate"},
+  "response": {
+    "v": 1,
+    "error": "unknown cmd \"frobnicate\""
+  }
+}

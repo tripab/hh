@@ -41,8 +41,8 @@ Consequences, recorded once here rather than per-task:
 - [x] Tests: bucket math, null buckets across a gap, born/died partial coverage.
 
 ### T3 — Protocol types + golden fixtures (Phase 4 contract)
-- [ ] `internal/protocol`: request/response types, v=1, epoch-seconds timestamps.
-- [ ] `protocol/fixtures/*.json` request/response pairs; Go round-trip decode/encode tests.
+- [x] `internal/protocol`: request/response types, v=1, epoch-seconds timestamps.
+- [x] `protocol/fixtures/*.json` request/response pairs; Go round-trip decode/encode tests.
 
 ### T4 — Persistence (Phase 3)
 - [ ] JSONL minute rollups: `proc` catalog rows, `min` rollups (cpuNs, mem avg/peak, samples,
@@ -98,3 +98,5 @@ Consequences, recorded once here rather than per-task:
 - 2026-07-18: T1+T2 engine landed — ring, window math, filter/top-K, gap policy, died
   detection, sparkline downsampling; 18 table tests, `-race` clean. Review nit fixed:
   deterministic tiebreak in mem sort.
+- 2026-07-18: T3 protocol types + 6 golden fixtures (top/status/config/errors); round-trip
+  tests green. Decision: epoch-seconds timestamps (PLAN §10).

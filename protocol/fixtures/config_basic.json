@@ -1,0 +1,9 @@
+{
+  "request": {"v": 1, "cmd": "config"},
+  "response": {
+    "v": 1,
+    "windowsS": [60, 300, 900],
+    "tickS": 2,
+    "k": 10
+  }
+}

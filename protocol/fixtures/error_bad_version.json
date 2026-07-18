@@ -1,0 +1,7 @@
+{
+  "request": {"v": 99, "cmd": "top", "windowS": 60},
+  "response": {
+    "v": 1,
+    "error": "unsupported protocol version 99 (want 1)"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "request": {"v": 1, "cmd": "status"},
+  "response": {
+    "v": 1,
+    "uptimeS": 3661.5,
+    "tickS": 2,
+    "ticks": 1830,
+    "gaps": 1,
+    "ringTicks": 450,
+    "procs": 342,
+    "epermCount": 12,
+    "lastTickAt": 1784548800.5,
+    "config": {"windowsS": [60, 300, 900], "tickS": 2, "k": 10}
+  }
+}
