@@ -63,11 +63,11 @@ Consequences, recorded once here rather than per-task:
       appears in `hh top`; verify history files written. (Runs on Linux via dev sampler.)
 
 ### T7 — darwin platform layer (Phases 0–1; needs Mac verification)
-- [ ] `internal/darwin`: cgo wrapper — proc_listpids, proc_pid_rusage(RUSAGE_INFO_V4),
+- [x] `internal/darwin`: cgo wrapper — proc_listpids, proc_pid_rusage(RUSAGE_INFO_V4),
       mach_timebase conversion, name/path cache, ESRCH skip / EPERM count.
-- [ ] `hh spike` subcommand (Phase 0): pid walk success/EPERM/ESRCH split by uid; timebase
+- [x] `hh spike` subcommand (Phase 0): pid walk success/EPERM/ESRCH split by uid; timebase
       sanity check against a busy loop.
-- [ ] Darwin-tagged integration test (busy child ΔCPU > 0; raced exit) — ready to run on Mac.
+- [x] Darwin-tagged integration test (busy child ΔCPU > 0; raced exit) — ready to run on Mac.
 - [ ] **On a Mac:** run spike, record §10 decision (LaunchAgent vs LaunchDaemon), run tests.
 
 ### T8 — launchd (Phase 5)
@@ -111,3 +111,7 @@ Consequences, recorded once here rather than per-task:
   test green on Linux (busy child >50% CPU with sparkline; history verified after SIGTERM).
   Review fix: -tick override now reflected in advertised config. Linux /proc dev sampler
   decision recorded in PLAN §10.
+- 2026-07-18: T7 darwin cgo layer written — rusage v4 sampler with overflow-safe timebase
+  conversion, name/path cache keyed by identity, EPERM/ESRCH handling; `hh spike` (uid-split
+  walk + empirical timebase check); darwin-tagged integration tests. Cross-checked with
+  GOOS=darwin CGO_ENABLED=0 build; cgo files themselves await a Mac.
