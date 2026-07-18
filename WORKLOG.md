@@ -89,8 +89,8 @@ Consequences, recorded once here rather than per-task:
 - [ ] **On a Mac:** manual acceptance + screenshot in repo.
 
 ### T11 — Polish (Phase 7)
-- [ ] `hh top --watch`, config file (`config.json`: windows, tick, K, retention).
-- [ ] Final `make check` green (Go side, Linux); PLAN checkboxes/§10/§11 updated.
+- [x] `hh top --watch`, config file (`config.json`: windows, tick, K, retention).
+- [x] Final `make check` green (Go side, Linux); PLAN checkboxes/§10/§11 updated.
 
 ## Progress log
 
@@ -122,3 +122,15 @@ Consequences, recorded once here rather than per-task:
   HHFetch smoke CLI, HHApp SwiftUI GUI (config-driven window picker, debounced filter,
   Charts sparklines with null-gap segments, daemon-down state), make app bundling.
   Cannot compile here — swift test / make app await a Mac.
+- 2026-07-18: T11 done — --watch and config file had landed with T6; added README, updated
+  PLAN §9 phase checkboxes (Phases 2/3/4/7 done; 0/1/5/6a/6b code-complete, Mac-pending),
+  final `make check` green (Go side, Linux), gofmt clean.
+
+## Remaining work (requires a Mac)
+
+1. `make build && ./hh spike` — verify timebase ratio ≈1.0 and EPERM coverage; record the
+   LaunchAgent-vs-LaunchDaemon answer in PLAN §10/§11.
+2. `make check` — runs the darwin-tagged Go integration tests and `swift test`.
+3. `./hh install`, `kill -9` the daemon, confirm KeepAlive restarts it.
+4. `make app`, manual GUI acceptance (filter, window switch, sparklines, daemon-down state),
+   screenshot into the repo.

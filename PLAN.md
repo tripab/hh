@@ -1,6 +1,7 @@
 # hh — macOS heavy-hitters monitor: implementation plan
 
-Status: **draft v2, pre-Phase 0.** This file is the source of truth. Update checkboxes, the
+Status: **implemented through Phase 7 on the Go side; macOS verification pending** (see
+WORKLOG.md — this pass ran in a Linux environment). This file is the source of truth. Update checkboxes, the
 Decisions log (§10), and Open questions (§11) as work lands — in the same commit as the change.
 (`hh` is a placeholder name; rename freely.)
 
@@ -139,30 +140,30 @@ Key decisions:
 
 ## 9. Phases & acceptance criteria
 
-- [ ] **Phase 0 — Spike (½ day).** Tiny cgo program: walk all pids; print success/EPERM/ESRCH
+- [~] **Phase 0 — Spike (½ day).** *(code ready: `hh spike`; run on a Mac pending)* Tiny cgo program: walk all pids; print success/EPERM/ESRCH
   counts split by own-uid vs other; for one target process, print cpu_ns before/after a busy
   loop and verify timebase conversion (delta ≈ wall time of a single-threaded spin). Record in
   §10: is LaunchAgent (own-uid) coverage acceptable, or is a root LaunchDaemon needed?
   Expected: own-uid suffices — user processes are where the interesting hogs are.
-- [ ] **Phase 1 — Platform layer.** `internal/darwin` wrapper + darwin-tagged integration test:
+- [~] **Phase 1 — Platform layer.** *(written + darwin-tagged tests; Mac run pending)* `internal/darwin` wrapper + darwin-tagged integration test:
   spawn a busy child (`yes > /dev/null`), assert its ΔCPU > 0 across two snapshots; assert
   raced-exit handling by killing a child mid-walk.
-- [ ] **Phase 2 — Engine.** Ring, window math, filter, top-K, sparkline downsampling, gap
+- [x] **Phase 2 — Engine.** Ring, window math, filter, top-K, sparkline downsampling, gap
   policy, died detection. Table tests with fake clock/sampler covering: PID reuse, process born
   mid-window, process died mid-window, gap tick, window longer than daemon uptime, filter
   matching a non-top-K process, sparkline null buckets. `-race` clean.
-- [ ] **Phase 3 — Persistence.** Rollup writer + golden-file tests; died flush; retention
+- [x] **Phase 3 — Persistence.** Rollup writer + golden-file tests; died flush; retention
   prune; `hh history` reader.
-- [ ] **Phase 4 — Socket + CLI.** Protocol types + fixtures; server; Go client; `hh top`/
+- [x] **Phase 4 — Socket + CLI.** Protocol types + fixtures; server; Go client; `hh top`/
   `status`. End-to-end test: build binary to temp dir, run `hh daemon --data-dir <tmp>`, query
   `hh top`, assert a spawned busy child appears; kill on cleanup.
-- [ ] **Phase 5 — launchd.** install/uninstall; verify KeepAlive restart after `kill -9`.
-- [ ] **Phase 6a — Swift protocol client.** `HHProtocol`: transport + Codable types; fixture
+- [~] **Phase 5 — launchd.** *(implemented + plist tests; KeepAlive check on a Mac pending)* install/uninstall; verify KeepAlive restart after `kill -9`.
+- [~] **Phase 6a — Swift protocol client.** *(written; swift test on a Mac pending)* `HHProtocol`: transport + Codable types; fixture
   tests pass; a throwaway CLI target fetches live `top` from a running daemon.
-- [ ] **Phase 6b — Swift GUI.** `HHApp` per §8; `make app` produces a launchable bundle;
+- [~] **Phase 6b — Swift GUI.** *(written; build + manual acceptance on a Mac pending)* `HHApp` per §8; `make app` produces a launchable bundle;
   manual acceptance (screenshot in repo) incl. filter, window switch, sparklines, daemon-down
   state.
-- [ ] **Phase 7 — Polish.** `--watch`, history queries with daemon down, config file
+- [x] **Phase 7 — Polish.** *(lipo universal binary deliberately deferred until needed)* `--watch`, history queries with daemon down, config file
   (`~/Library/Application Support/hh/config.json`: windows, tick, K, retention), universal
   binary via `lipo` if a second arch is ever needed.
 
