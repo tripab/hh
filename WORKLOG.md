@@ -71,7 +71,7 @@ Consequences, recorded once here rather than per-task:
 - [ ] **On a Mac:** run spike, record §10 decision (LaunchAgent vs LaunchDaemon), run tests.
 
 ### T8 — launchd (Phase 5)
-- [ ] `hh install` / `hh uninstall`: plist generation (golden test), launchctl bootstrap /
+- [x] `hh install` / `hh uninstall`: plist generation (golden test), launchctl bootstrap /
       bootout, log dir setup.
 - [ ] **On a Mac:** verify KeepAlive restart after `kill -9`.
 
@@ -115,3 +115,5 @@ Consequences, recorded once here rather than per-task:
   conversion, name/path cache keyed by identity, EPERM/ESRCH handling; `hh spike` (uid-split
   walk + empirical timebase check); darwin-tagged integration tests. Cross-checked with
   GOOS=darwin CGO_ENABLED=0 build; cgo files themselves await a Mac.
+- 2026-07-18: T8 launchd install/uninstall — plist golden + XML-escape + label-sanitize
+  tests; bootstrap/bootout via launchctl. KeepAlive kill -9 check awaits a Mac.
