@@ -50,9 +50,9 @@ Consequences, recorded once here rather than per-task:
 - [x] Golden-file tests for writer; reader + aggregation for `hh history`; tests.
 
 ### T5 — Socket server + Go client (Phase 4)
-- [ ] Unix socket server: one JSON line per connection, 0600, stale socket cleanup;
+- [x] Unix socket server: one JSON line per connection, 0600, stale socket cleanup;
       `top` / `status` / `config` commands; version check; error responses.
-- [ ] Go client; server unit tests over a real unix socket.
+- [x] Go client; server unit tests over a real unix socket.
 
 ### T6 — Daemon + CLI (Phase 4)
 - [ ] `hh daemon`: config (file + flags), sampler selection per platform, tick loop, history
@@ -103,3 +103,6 @@ Consequences, recorded once here rather than per-task:
 - 2026-07-18: T4 history writer/reader landed — minute rollups, catalog rows, died flush,
   day roll (self-contained files, review fix), retention prune, TopSince reader; golden +
   aggregation tests green. Engine Tick now returns TickInfo{Gap, Died}.
+- 2026-07-18: T5 socket server + Go client — one JSON line per connection, stale-socket
+  cleanup with live-daemon refusal, 0600 mode, top/status/config, typed errors; tests over
+  a real unix socket green.
