@@ -126,10 +126,16 @@ func New(cfg Config) *Engine {
 	return &Engine{cfg: cfg, meta: make(map[ProcKey]*procMeta)}
 }
 
-// Tick ingests one snapshot taken at now. It returns the processes that were
-// present in the previous tick but are gone from this one (for the history
-// died-flush).
-func (e *Engine) Tick(now time.Time, samples []ProcSample, stats SampleStats) []DiedProc {
+// TickInfo reports what one ingested tick looked like, for the history
+// recorder: whether it was a gap tick, and which processes vanished since
+// the previous tick (died-flush).
+type TickInfo struct {
+	Gap  bool
+	Died []DiedProc
+}
+
+// Tick ingests one snapshot taken at now.
+func (e *Engine) Tick(now time.Time, samples []ProcSample, stats SampleStats) TickInfo {
 	e.mu.Lock()
 	defer e.mu.Unlock()
 
@@ -160,13 +166,13 @@ func (e *Engine) Tick(now time.Time, samples []ProcSample, stats SampleStats) []
 	}
 
 	// Died detection: in previous tick, absent now.
-	var died []DiedProc
+	info := TickInfo{Gap: rec.gap}
 	if n := len(e.ticks); n > 0 {
 		prev := e.ticks[n-1]
 		for k, p := range prev.procs {
 			if _, ok := rec.procs[k]; !ok {
 				m := e.meta[k]
-				died = append(died, DiedProc{
+				info.Died = append(info.Died, DiedProc{
 					Key: k, Name: m.name, Path: m.path,
 					CPUNs: p.cpuNs, MemBytes: p.mem, LastSeen: prev.at,
 				})
@@ -191,7 +197,7 @@ func (e *Engine) Tick(now time.Time, samples []ProcSample, stats SampleStats) []
 			}
 		}
 	}
-	return died
+	return info
 }
 
 // Query selects rows for one trailing window.

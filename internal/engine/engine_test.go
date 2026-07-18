@@ -128,7 +128,7 @@ func TestDiedMidWindowStillRankedAndReported(t *testing.T) {
 			s = append(s, busy(kHog, "hog", 2.0, i))
 		}
 		d := e.Tick(at, s, SampleStats{})
-		died = append(died, d...)
+		died = append(died, d.Died...)
 		at = at.Add(tick)
 	}
 	if len(died) != 1 || died[0].Key != kHog {

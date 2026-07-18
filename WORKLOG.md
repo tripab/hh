@@ -45,9 +45,9 @@ Consequences, recorded once here rather than per-task:
 - [x] `protocol/fixtures/*.json` request/response pairs; Go round-trip decode/encode tests.
 
 ### T4 — Persistence (Phase 3)
-- [ ] JSONL minute rollups: `proc` catalog rows, `min` rollups (cpuNs, mem avg/peak, samples,
+- [x] JSONL minute rollups: `proc` catalog rows, `min` rollups (cpuNs, mem avg/peak, samples,
       gap, died), `mark` start/stop; died flush on disappearance; day roll; retention prune.
-- [ ] Golden-file tests for writer; reader + aggregation for `hh history`; tests.
+- [x] Golden-file tests for writer; reader + aggregation for `hh history`; tests.
 
 ### T5 — Socket server + Go client (Phase 4)
 - [ ] Unix socket server: one JSON line per connection, 0600, stale socket cleanup;
@@ -100,3 +100,6 @@ Consequences, recorded once here rather than per-task:
   deterministic tiebreak in mem sort.
 - 2026-07-18: T3 protocol types + 6 golden fixtures (top/status/config/errors); round-trip
   tests green. Decision: epoch-seconds timestamps (PLAN §10).
+- 2026-07-18: T4 history writer/reader landed — minute rollups, catalog rows, died flush,
+  day roll (self-contained files, review fix), retention prune, TopSince reader; golden +
+  aggregation tests green. Engine Tick now returns TickInfo{Gap, Died}.
