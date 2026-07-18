@@ -188,6 +188,9 @@ Each phase lands only with `make check` green and this file updated.
 - 2026-07: Added `internal/linuxproc`, a /proc-based dev-only Sampler (linux build tag), so
   the daemon and the Phase 4 end-to-end test run in non-macOS development environments.
   Approximations (RSS not footprint, USER_HZ=100) are acceptable there; macOS is the target.
+- 2026-07: Swift transport is a ~100-line blocking BSD-socket wrapper over Darwin, not
+  NWConnection — one-connection-per-request maps directly onto synchronous socket calls; the
+  GUI runs requests off-main. (Closes the Phase 6a open question.)
 
 ## 11. Open questions (close in Phases 0–6a)
 
@@ -196,6 +199,6 @@ Each phase lands only with `make check` green and this file updated.
 - Tick default 1 s vs 2 s after measuring real sampler cost on this machine.
 - Whether `ri_proc_start_abstime` ever needs interpretation (expected: no — treat as an opaque
   identity token only).
-- `NWConnection` unix-socket path vs BSD wrapper on the Swift side (Phase 6a).
+- ~~`NWConnection` unix-socket path vs BSD wrapper on the Swift side (Phase 6a).~~ Answered: BSD wrapper (§10).
 - Post-v1: trends beyond the largest window, served from JSONL history (`hh history` already
   reads it; would add a `series` command + GUI range extension). Not scheduled.

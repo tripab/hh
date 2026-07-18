@@ -76,16 +76,16 @@ Consequences, recorded once here rather than per-task:
 - [ ] **On a Mac:** verify KeepAlive restart after `kill -9`.
 
 ### T9 — Swift protocol client (Phase 6a; needs Mac verification)
-- [ ] `gui/` SwiftPM package; `HHProtocol` target: Codable types + unix-socket transport
+- [x] `gui/` SwiftPM package; `HHProtocol` target: Codable types + unix-socket transport
       (BSD sockets wrapper; NWConnection decision recorded in PLAN §10) + fixture tests.
-- [ ] `hh-fetch` throwaway CLI target for live daemon smoke test.
+- [x] `HHFetch` throwaway CLI target for live daemon smoke test.
 - [ ] **On a Mac:** `swift test`, live fetch against running daemon.
 
 ### T10 — Swift GUI (Phase 6b; needs Mac verification)
-- [ ] `HHApp`: window picker (from `config`), debounced filter field, top table with
+- [x] `HHApp`: window picker (from `config`), debounced filter field, top table with
       sparkline column (Swift Charts), CPU/mem toggle, status footer, daemon-down state,
       2 s polling.
-- [ ] `make app`: assemble `dist/HH.app` (Info.plist + ad-hoc codesign).
+- [x] `make app`: assemble `dist/HH.app` (Info.plist + ad-hoc codesign).
 - [ ] **On a Mac:** manual acceptance + screenshot in repo.
 
 ### T11 — Polish (Phase 7)
@@ -117,3 +117,8 @@ Consequences, recorded once here rather than per-task:
   GOOS=darwin CGO_ENABLED=0 build; cgo files themselves await a Mac.
 - 2026-07-18: T8 launchd install/uninstall — plist golden + XML-escape + label-sanitize
   tests; bootstrap/bootout via launchctl. KeepAlive kill -9 check awaits a Mac.
+- 2026-07-18: T9+T10 Swift package written — HHProtocol Codable types (Sendable), BSD-socket
+  client (decision in PLAN §10), fixture round-trip tests consuming protocol/fixtures,
+  HHFetch smoke CLI, HHApp SwiftUI GUI (config-driven window picker, debounced filter,
+  Charts sparklines with null-gap segments, daemon-down state), make app bundling.
+  Cannot compile here — swift test / make app await a Mac.
